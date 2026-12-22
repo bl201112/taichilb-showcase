@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baolin Han | Multiphase Flow &amp; Wet Granular Media</title>
+  <style>
+    :root {
+      --primary: #183e6c;
+      --accent: #2b6cb0;
+      --text: #1f2937;
+      --muted: #55606e;
+      --border: #d8e1eb;
+      --bg: #ffffff;
+      --subtle: #f7f9fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 2rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 0;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .header-right a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .header-right a:hover { text-decoration: underline; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 0 0 22px;
+      font-size: 0.9rem;
+    }
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover { text-decoration: underline; }
+    h2 {
+      font-size: 1.28rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin: 34px 0 14px;
+    }
+    .lead {
+      font-weight: 600;
+      color: #111827;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin: 14px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin: 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    figure img, figure video {
+      display: block;
+      width: 100%;
+      height: 255px;
+      object-fit: contain;
+      background: #fafbfd;
+      padding: 6px;
+    }
+    figure.tall img {
+      height: auto;
+      max-height: 430px;
+      padding: 8px;
+    }
+    .pair-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 6px;
+      background: #fafbfd;
+      height: 255px;
+      align-items: center;
+    }
+    .pair-strip img {
+      height: 240px;
+      padding: 0;
+      background: transparent;
+    }
+    .triplet-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 8px 6px;
+      background: #fafbfd;
+      height: 255px;
+      align-items: center;
+    }
+    .triplet-strip div { text-align: center; }
+    .triplet-strip img {
+      height: 200px;
+      padding: 0;
+      background: transparent;
+    }
+    .triplet-strip span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .speed-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #fafbfd;
+      padding: 0 8px 8px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+      margin-top: auto;
+    }
+    figcaption strong { color: var(--primary); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: var(--subtle);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    ol { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer {
+      margin-top: 46px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .split { grid-template-columns: 1fr; }
+      .header-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Research Summary</h1>
+        <p class="subtitle">Multiphase flow and wet granular media</p>
+      </div>
+      <div class="header-right">
+        <strong>Baolin Han</strong> &nbsp;|&nbsp; <a href="mailto:hanblin@mail2.sysu.edu.cn">hanblin@mail2.sysu.edu.cn</a><br />
+        PhD student in fluid mechanics, Sun Yat-sen University<br />
+        Advised by Prof. Qinghe Yao and Assoc. Prof. Gengchao Yang
+      </div>
+    </header>
+
+    <nav>
+      <a href="#sec1">1. Porous Media Displacement</a>
+      <a href="#sec2">2. 3D Liquid Bridges &amp; Wet Granular Flows</a>
+      <a href="#sec3">3. Additional 2D Animations</a>
+      <a href="#sec4">4. Proposed Research Visit (2027–2028)</a>
+      <a href="#sec5">5. GPU Performance &amp; Publications</a>
+    </nav>
+
+    <!-- ==================== SECTION 1 (VERBATIM FROM TEX) ==================== -->
+    <h2 id="sec1">1. How does pore structure affect gas-driven liquid displacement?</h2>
+    <div class="split">
+      <div>
+        <p><span class="lead">Higher porosity allowed air to spread laterally and displace more water before breakthrough.</span> I used a free-surface lattice Boltzmann method (LBM) to simulate air injection into 2D packings of circular grains.</p>
+        <p>I tested five porosities (0.458–0.695) and 30 pressure differences (1–30 kPa). For each combination, I averaged the results over five independent packings.</p>
+        <p>As the capillary number increased, a compact front gave way to preferential channels and then viscous fingers (Fig. 1). Air reached the outlet sooner and displaced less water. I developed empirical scaling laws relating displacement efficiency and the fractal dimension of the invaded region to capillary number and porosity.</p>
+        <p style="font-size:0.9rem;color:var(--muted);"><strong>First-author manuscript</strong> under review at the <em>International Journal of Multiphase Flow</em>.</p>
+      </div>
+      <figure class="tall">
+        <img src="assets/displacement_5x5.png" alt="Selected patterns at breakthrough" />
+        <figcaption><strong>Fig. 1</strong> Selected patterns at breakthrough. Pressure increases from left to right. Porosity decreases from top to bottom.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ==================== SECTION 2 (3D RESULTS) ==================== -->
+    <h2 id="sec2">2. From liquid bridges to wet granular flows</h2>
+    <p>
+      I developed <code>TaichiLB</code>, a GPU framework for 2D and 3D simulations in Python and Taichi. It couples free-surface or Allen–Cahn phase-field LBM with the discrete element method (DEM). I use the 3D free-surface solver to study how capillary forces draw grains together and how wet grains spread after release (Fig. 2).
+    </p>
+
+    <div class="grid-2">
+      <figure>
+        <video autoplay loop muted playsinline controls poster="assets/capillary_3d_blender.png">
+          <source src="assets/capillary_3d.mp4" type="video/mp4" />
+        </video>
+        <figcaption><strong>(a) Capillary rise (3D).</strong> The final centerline rise of 9.38 mm is 0.43% above the Young–Laplace prediction of 9.34 mm.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="triplet-strip">
+          <div><img src="assets/triplet_300.png" alt="Step 300" /><span>Step 300</span></div>
+          <div><img src="assets/triplet_500.png" alt="Step 500" /><span>Step 500</span></div>
+          <div><img src="assets/triplet_2500.png" alt="Step 2,500" /><span>Step 2,500</span></div>
+        </div>
+        <figcaption><strong>(b) Liquid bridge coalescence (3D).</strong> As three spheres approach one another, two separate bridges merge in the central pore.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/wet_column_3d.png" alt="3D Wet Granular Column Collapse" style="height:228px;" />
+        <div class="speed-legend">
+          <span>Speed (m/s):</span>
+          <span><i class="swatch" style="background:#225588;"></i>&lt;0.1</span>
+          <span><i class="swatch" style="background:#33A6B7;"></i>0.1–0.2</span>
+          <span><i class="swatch" style="background:#ECAF4F;"></i>0.2–0.4</span>
+          <span><i class="swatch" style="background:#DC5329;"></i>&ge;0.4</span>
+        </div>
+        <figcaption><strong>(c) Wet granular column collapse (3D).</strong> Preliminary result at t = 0.24 s for 2,198 grains. The water-to-solid mass ratio is 4%.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/theory_comparison.png" alt="3D Sessile Drop Wetting Validation" />
+        <figcaption><strong>(d) 3D Wetting validation.</strong> Normalized sessile-drop height vs. spherical-cap theory across prescribed contact angles (&theta; = 30&deg;–150&deg;).</figcaption>
+      </figure>
+
+      <figure>
+        <div class="pair-strip">
+          <img src="assets/bridge_2p_section.png" alt="3D Two-Sphere Bridge Cross-Section" />
+          <img src="assets/bridge_2p_3d.png" alt="3D Capillary Force vs Separation" />
+        </div>
+        <figcaption><strong>(e) 3D Two-sphere liquid bridge validation.</strong> Cross-sectional bridge evolution and capillary force vs. separation (4 &mu;L and 10 &mu;L) compared with exact Young–Laplace theory and experiments.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="pair-strip">
+          <img src="assets/settling_3d_process.png" alt="3D Single-Sphere Settling Process" />
+          <img src="assets/settling_3d_result.png" alt="3D Single-Sphere Settling Velocity vs PIV" />
+        </div>
+        <figcaption><strong>(f) 3D Single-sphere settling validation.</strong> Settling process and velocity histories compared against PIV benchmarks (E1–E4, Re = 1.5–31.9; within 0.8%–4.2%).</figcaption>
+      </figure>
+    </div>
+
+    <!-- ==================== SECTION 3 (ADDITIONAL 2D ANIMATIONS) ==================== -->
+    <h2 id="sec3">3. Additional 2D Multiphase &amp; Particle-Resolved Animations</h2>
+    <div class="grid-3">
+      <figure>
+        <video autoplay loop muted playsinline controls poster="assets/dambreak_3d_blender.png">
+          <source src="assets/dambreak_3d.mp4" type="video/mp4" />
+        </video>
+        <figcaption><strong>Dam break.</strong> The wave strikes the end wall and splashes upward as the liquid spreads along the tank.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/droplet_sand_2d.gif" alt="Droplet Impact on Mobile Sand Bed" />
+        <figcaption><strong>Droplet impact on mobile sand bed.</strong> Phase-field LBM–MEM–DEM (We = 4.4, &theta; = 90&deg;) capturing spreading and grain mobilization.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/three_particle_assembly.gif" alt="Three-Particle Self-Assembly" />
+        <figcaption><strong>Three-particle self-assembly.</strong> Capillary attraction and interface deformation driving multi-particle clustering.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/single_particle_settling.gif" alt="Single Particle Settling Across Interface" />
+        <figcaption><strong>Single-particle two-phase settling.</strong> Particle penetration and settling across a gas–liquid interface with dynamic meniscus.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/wetting_30deg.gif" alt="Hydrophilic Particle Wetting 30 deg" />
+        <figcaption><strong>Dynamic wetting (&theta; = 30&deg;).</strong> Moving hydrophilic particle reaching equilibrium contact angle at a gas–liquid interface.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/wetting_150deg.gif" alt="Hydrophobic Particle Wetting 150 deg" />
+        <figcaption><strong>Dynamic wetting (&theta; = 150&deg;).</strong> Moving hydrophobic particle floating at equilibrium contact angle on the interface.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ==================== SECTION 4 (VERBATIM FROM TEX) ==================== -->
+    <h2 id="sec4">4. Proposed research visit (Sep 2027 – Aug 2028)</h2>
+    <p><span class="lead">How can we achieve stable and mass-conserving simulations of gas–liquid–solid flows with multiple moving particles?</span>
+      My current research focuses on addressing numerical instabilities and liquid mass conservation errors arising from the interaction of moving particles with evolving gas–liquid interfaces, particularly in densely packed granular systems where liquid bridges, moving contact lines, and complex particle interactions coexist.
+    </p>
+    <p>
+      I am particularly interested in advancing the theoretical foundations and numerical formulations of three-phase LBM, including free-surface and phase-field approaches, conservative moving-boundary treatments, and accurate hydrodynamic and capillary force evaluation. I also aim to explore high-performance GPU computing, with an emphasis on memory-efficient data structures, parallel algorithms, and scalable particle-resolved simulations of complex multiphase flows.
+    </p>
+    <p>
+    </p>
+
+    <!-- ==================== SECTION 5 ==================== -->
+    <h2 id="sec5">5. Reproducible GPU Performance &amp; Selected Publications</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Benchmark</th>
+          <th>Lattice</th>
+          <th>Grid Size</th>
+          <th>Precision</th>
+          <th>Hardware</th>
+          <th>Measured Throughput</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2D Single-Phase LBM</td>
+          <td>D2Q9</td>
+          <td>512 &times; 512</td>
+          <td>FP32</td>
+          <td>Single NVIDIA RTX 2060</td>
+          <td><strong>~773 MLUPS</strong></td>
+        </tr>
+        <tr>
+          <td>3D Single-Phase LBM</td>
+          <td>D3Q19</td>
+          <td>128 &times; 128 &times; 128</td>
+          <td>FP32</td>
+          <td>Single NVIDIA RTX 2060</td>
+          <td><strong>~106 MLUPS</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ol>
+      <li>
+        <strong>B. Han</strong>, G. Yang*, L. Fei, B. Dai, Q. Yao, Q. Li, and H. Yu.
+        &ldquo;From compact invasion to viscous fingering in porous media: porosity-dependent scaling of displacement efficiency and morphology.&rdquo;
+        <em>International Journal of Multiphase Flow</em> (Under review).
+      </li>
+      <li>
+        K. Wang, <strong>B. Han</strong>, H. Peng, and Z.-C. Hu* (2024).
+        &ldquo;Influence of resonator length and temperature configuration on the performance of a supercritical CO<sub>2</sub> thermoacoustic engine.&rdquo;
+        <em>Applied Thermal Engineering</em>, <strong>250</strong>, 123462.
+        <a href="https://doi.org/10.1016/j.applthermaleng.2024.123462" target="_blank" rel="noopener">doi.org/10.1016/j.applthermaleng.2024.123462</a>
+      </li>
+      <li>
+        <strong>Oral Presentation (15 min):</strong> &ldquo;Lattice Boltzmann simulations of gas–liquid displacement in porous media and scaling laws for invasion morphology,&rdquo;
+        <em>14th National Symposium on the Lattice Boltzmann Method and Its Applications</em>, Wuhan, China (25 Oct 2026).
+      </li>
+    </ol>
+
+    <footer>
+      &copy; 2026 Baolin Han · Department of Mechanics, School of Aeronautics and Astronautics, Sun Yat-sen University
+    </footer>
+  </div>
+</body>
+</html>

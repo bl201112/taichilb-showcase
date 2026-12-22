@@ -1,0 +1,5 @@
+# Ignore raw media in root (clean ASCII copies live in assets/)
+/*.mp4
+/*.gif
+/*.png
+上传到GitHub步骤说明.md
