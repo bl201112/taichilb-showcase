@@ -3,7 +3,7 @@
 **Baolin Han** · PhD student in fluid mechanics, Sun Yat-sen University · `hanblin@mail2.sysu.edu.cn`  
 Advised by Prof. Qinghe Yao and Assoc. Prof. Gengchao Yang
 
-> **Tip:** For the best viewing experience (including interactive 3D MP4 videos), visit the live GitHub Pages site (`index.html`).
+> **Live Webpage (with HD 3D videos):** [https://bl201112.github.io/taichilb-showcase/](https://bl201112.github.io/taichilb-showcase/)
 
 ---
 
@@ -30,7 +30,7 @@ I developed `TaichiLB`, a GPU framework for 2D and 3D simulations in Python and 
 
 | (a) Capillary rise (3D): 9.38 mm vs. 9.34 mm Young–Laplace (0.43%) | (b) Wet granular column collapse (3D): t = 0.24 s, 2,198 grains, 4% water ratio |
 | :---: | :---: |
-| ![3D Capillary Rise](assets/capillary_3d_blender.png) | ![3D Wet Granular Column Collapse](assets/wet_column_3d.png) |
+| ![3D Capillary Rise](assets/capillary_3d.gif) | ![3D Wet Granular Column Collapse](assets/wet_column_3d.png) |
 
 | (c) Liquid bridge coalescence (3D): Step 300 | Step 500 | Step 2,500 |
 | :---: | :---: | :---: |
