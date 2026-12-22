@@ -1,4 +1,4 @@
-# Research Summary — Multiphase Flow and Wet Granular Media
+# Research Summary — Gas–Liquid–Solid Coupling · Multiphase LBM · Wet Granular Rheology · HPC
 
 **Baolin Han** · PhD student in fluid mechanics, Sun Yat-sen University · `hanblin@mail2.sysu.edu.cn`  
 Advised by Prof. Qinghe Yao and Assoc. Prof. Gengchao Yang
