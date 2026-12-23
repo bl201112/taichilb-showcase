@@ -28,19 +28,23 @@ As the capillary number increased, a compact front gave way to preferential chan
 
 I developed `TaichiLB`, a GPU framework for 2D and 3D simulations in Python and Taichi. It couples free-surface or Allen–Cahn phase-field LBM with the discrete element method (DEM). I use the 3D free-surface solver to study how capillary forces draw grains together and how wet grains spread after release (Fig. 2).
 
-| (a) Capillary rise (3D): 9.38 mm vs. 9.34 mm Young–Laplace (0.43%) | (b) Wet granular column collapse (3D): t = 0.24 s, 2,198 grains, 4% water ratio |
+| (a) Dam break (3D): wave impact and splashing | (b) Capillary rise (3D): 9.38 mm vs. 9.34 mm Young–Laplace (0.43%) |
 | :---: | :---: |
-| ![3D Capillary Rise](assets/capillary_3d.gif) | ![3D Wet Granular Column Collapse](assets/wet_column_3d.png) |
+| ![3D Dam Break](assets/dambreak_3d.gif) | ![3D Capillary Rise](assets/capillary_3d.gif) |
 
-| (c) Liquid bridge coalescence (3D): Step 300 | Step 500 | Step 2,500 |
+| (c) Wet granular column collapse (3D): t = 0.24 s, 2,198 grains, 4% water ratio | (d) 3D Wetting validation vs. spherical-cap theory (30°–150°) |
+| :---: | :---: |
+| ![3D Wet Granular Column Collapse](assets/wet_column_3d.png) | ![3D Wetting Validation](assets/theory_comparison.png) |
+
+| (e) Liquid bridge coalescence (3D): Step 300 | Step 500 | Step 2,500 |
 | :---: | :---: | :---: |
 | ![Step 300](assets/triplet_300.png) | ![Step 500](assets/triplet_500.png) | ![Step 2500](assets/triplet_2500.png) |
 
-| (d) 3D Wetting validation vs. spherical-cap theory (30°–150°) | (e) 3D Two-sphere liquid bridge force vs. Young–Laplace & exp. |
+| (f) 3D Two-sphere liquid bridge cross-section | 3D Two-sphere capillary force vs. Young–Laplace & exp. |
 | :---: | :---: |
-| ![3D Wetting Validation](assets/theory_comparison.png) | ![3D Capillary Force](assets/bridge_2p_3d.png) |
+| ![3D Bridge Section](assets/bridge_2p_section.png) | ![3D Capillary Force](assets/bridge_2p_3d.png) |
 
-| (f) 3D Single-sphere settling process | 3D Single-sphere settling velocity vs. PIV (Re = 1.5–31.9) |
+| (g) 3D Single-sphere settling process | 3D Single-sphere settling velocity vs. PIV (Re = 1.5–31.9) |
 | :---: | :---: |
 | ![3D Settling Process](assets/settling_3d_process.png) | ![3D Settling Result](assets/settling_3d_result.png) |
 
@@ -48,9 +52,9 @@ I developed `TaichiLB`, a GPU framework for 2D and 3D simulations in Python and 
 
 ## 3. Additional 2D Multiphase & Particle-Resolved Animations
 
-| Dam break | Droplet impact on mobile sand bed (We = 4.4, θ = 90°) | Three-particle self-assembly |
+| 2D Wet granular column collapse | Droplet impact on mobile sand bed (We = 4.4, θ = 90°) | Three-particle self-assembly |
 | :---: | :---: | :---: |
-| ![Dam Break](assets/dambreak_3d.gif) | ![Droplet on Mobile Sand](assets/droplet_sand_2d.gif) | ![Three-Particle Self-Assembly](assets/three_particle_assembly.gif) |
+| ![2D Wet Collapse](assets/wet_collapse_2d.gif) | ![Droplet on Mobile Sand](assets/droplet_sand_2d.gif) | ![Three-Particle Self-Assembly](assets/three_particle_assembly.gif) |
 
 | Single-particle two-phase settling | Dynamic wetting (θ = 30°) | Dynamic wetting (θ = 150°) |
 | :---: | :---: | :---: |
